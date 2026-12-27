@@ -418,7 +418,8 @@ function renderHome(){
     h('div', {class:'menu'},
       h('button', {class:'btn', onclick: renderBook}, h('em', null, '📒'), '單字本'),
       h('button', {class:'btn', onclick: renderImport}, h('em', null, '📥'), '匯入單字'),
-      h('button', {class:'btn', onclick: renderSettings}, h('em', null, '⚙️'), '設定'))
+      h('button', {class:'btn', onclick: renderSettings}, h('em', null, '⚙️'), '設定')),
+    h('button', {class:'btn block', style:'margin-top:12px', onclick: () => { location.href = 'quiz/'; }}, '🐻 小熊題庫')
   ));
 }
 function renderWelcome(){
@@ -933,6 +934,10 @@ function fixPos(x){
   return x;
 }
 Object.values(S.words).forEach(fixPos);
+/* 小熊題庫會把答錯的字排回複習：存檔被別的頁面改過時，重新讀取，避免用舊資料蓋掉 */
+function reloadSave(){ S = load(); Object.values(S.words).forEach(fixPos); }
+window.addEventListener('storage', e => { if (e.key === KEY) reloadSave(); });
+window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 async function copyText(text){
   try { await navigator.clipboard.writeText(text); return true; }
   catch (e) {
@@ -1138,7 +1143,7 @@ const DEMO = {"name":"範例單字包","words":[
 ]};
 
 /* ========== 啟動 ========== */
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 async function boot(){
   const m = location.hash.match(/(?:pack|backup)=([A-Za-z0-9_\-]+)/);
   if (m && S.name){
