@@ -1,4 +1,4 @@
-const C='bear-quiz-SeylCZ7b',F=['./','./index.html','./cubic.woff2','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const C='bear-quiz-f4085ef9',F=['./','./index.html','./cubic.woff2','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bear-quiz-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||new URL(q.url).origin!==location.origin)return;
