@@ -65,7 +65,7 @@ textarea{width:calc(100% - 8px);margin:8px 4px 16px;padding:10px;background:#fff
 .wipe{position:fixed;inset:0;z-index:9;background:var(--k);animation:wipe .6s steps(10) both}@keyframes wipe{0%{clip-path:inset(0 100% 0 0)}45%,55%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
 .vb{margin-top:18px}.vch{margin-top:18px}.spk{display:flex;align-items:center;justify-content:center;gap:14px;width:calc(100% - 8px);margin:0 4px 22px}.fb+.spk{margin:18px 4px 0}.fb p:not(.dim){white-space:pre-line}
 /* 挑戰地圖 */
-.mapw{margin:4px 4px 20px;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k);overflow:hidden}.mapc{width:100%;height:320px;display:block}.mapt{text-align:center;font-size:20px;min-height:52px}.bag{display:flex;align-items:center;gap:10px;margin:0 4px 16px}.scr-map .top{margin-bottom:14px}
+.mapw{margin:4px 4px 20px;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k);overflow:hidden}.mapc{width:100%;height:424px;display:block}.mapt{text-align:center;font-size:20px;min-height:52px}.bag{display:flex;align-items:center;gap:10px;margin:0 4px 16px}.scr-map .top{margin-bottom:14px}.scr-map .mapw{margin-left:auto;margin-right:auto}@media(min-width:860px){#app.scr-map{max-width:1040px}.scr-map main{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px;align-items:start}.scr-map .mapw{grid-row:1/3;margin:4px}.scr-map main>:not(.mapw){grid-column:2}.scr-map .mapt{padding-top:24px}.scr-map .roads{grid-template-columns:1fr}}
 .fork h2,.ev h2{margin:0 0 14px;outline:0}.roads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:4px}.road{display:flex;align-items:center;gap:12px;padding:12px}.road b{font-size:20px}.evh{display:flex;gap:16px;align-items:center}.ev h2{font-size:22px;margin-bottom:6px}.ev{background:#dcf5d9}.ev.tr{background:#e4dcf6}
 .hintb{display:flex;align-items:center;gap:12px;margin:22px 4px 4px;background:#fff0b8;border-bottom-color:#dfb84c}.opt.cut{text-decoration:line-through;opacity:.55}.peth{display:flex;align-items:center;gap:14px;background:#fff0b8;padding:8px 14px;margin:0 0 18px}.peth canvas{width:120px;height:66px;flex:none}
 .pond{height:270px;margin:0 0 20px}.pond .chest{height:100%;margin:0}.pond .bubble{animation:show 0s 2.1s both;text-align:left;left:12px;top:10px;max-width:calc(100% - 24px)}.pond .bubble:before{left:50%}
@@ -206,8 +206,8 @@ function avBuf(look,f){const I=k=>ITEMS[k][look[k]]||ITEMS[k][0],h=I('h'),a=I('a
  Q(t,'b');Q(a,'b');Q(h,'b');p.s(SKB);if(b.leg!==0)p.s(LEG);if(b.sh!==0){const s=b.sh||'bB';pen(x,look,{c:{x:s[0],z:s[1]}}).s(SHOE)}
  Q(b,'f');Q(t,'f');p.s(HEADS);
  p('8',6,11);p('8',11,11,2,1);const L=look.ls,e='#3a2433',l=['#7a4650','#6a3535','#3f2028'][look.sk]||'#7a4650';
- if(f==='blink'||f==='joy'){p(e,6,10,2,1);p(e,11,10,2,1);if(L){p(l,5,9);p(l,13,9)}}else{p(e,7,9,1,2);p(e,11,9,1,2);if(L){p(l,6,9);p(l,12,9)}}
- if(f==='joy'){p('R',8,11,3,1);p('R',9,12)}else if(f==='sad'){p('7',8,12,2,1);p('c',6,11,1,2)}else p('7',9,12);
+ if(f==='blink'||f==='joy'){p(e,6,10,2,1);p(e,11,10,2,1);if(L){p(l,5,9);p(l,13,9)}}else if(f==='walk'){p(e,6,9,1,2);p(e,9,9,1,2);if(L){p(l,5,9);p(l,10,9)}}else{p(e,7,9,1,2);p(e,11,9,1,2);if(L){p(l,6,9);p(l,12,9)}}
+ if(f==='joy'){p('R',8,11,3,1);p('R',9,12)}else if(f==='sad'){p('7',8,12,2,1);p('c',6,11,1,2)}else p('7',f==='walk'?7:9,12);
  Q(h,'f');Q(t,'x');if(a.hide){p.clear(0,-14,18,14+a.hide-2)}Q(a,'f');avC.set(key,c);return c}
 /* x,y 沿用原本定位：腳底在 y+31、中心在 x+12。o.b 呼吸、o.l 歪頭格數 */
 function avatar(ctx,look,x,y,f,o){const c=avBuf(look,f);x=Math.round(x)+12-GW/2;y=Math.round(y)-AY;const cut=OY+24,nk=OY+15;if(!o||!(o.b||o.l))return ctx.drawImage(c,x,y);
@@ -439,7 +439,7 @@ function chal(){const g=S.grade;show('chal',`<header class="top"><button class="
  <h2>選一科挑戰</h2><div class="subs">${ORDER[g].map(s=>{const d=chDone(g,s);return `<button class="btn sub ${d?'dn':''}" ${d?'disabled':`data-do="chpick:${s}"`}>${icon(s)}<span>${SUBJ[s]}</span><small>${d?['已挑戰','過關','全對'][d[1]]:'可以挑戰'}</small></button>`}).join('')}</div>
  <h2>規則</h2><ul class="rules"><li>每科每天一次，半夜 12 點重新開放。</li><li>沿著地圖答 8 題，有 3 顆心，錯 3 題就結束。</li><li>路上有兩個叉路，可能撿到獎勵，也可能踩到陷阱。</li><li>走到終點得 1 顆星，全部答對得 2 顆。</li><li>撿到的題目提示只能帶一個，挑戰結束就會消失。</li><li>每題都有陷阱，作答後會告訴你藏在哪裡。</li></ul></main>`)}
 function chAsk(s){if(chDone(S.grade,s))return chal();show('chask',`<header class="top"><button class="ib" data-do="chal" aria-label="回上一頁">←</button><h1>${SUBJ[s]}挑戰</h1>${icon(s,44)}</header><main class="card end"><div class="hp big3">${icon('heart',55).repeat(3)}</div><h1>準備好了嗎？</h1><p>一開始就算用掉今天的機會，中途離開也不能重來。</p><button class="btn go" data-do="chgo:${s}">開始挑戰</button></main>`)}
-function chGo(s){const g=S.grade;if(chDone(g,s))return chal();const list=s==='mat'?chMath(g):chText(g,s);S.ch[g+s]=[today(),0];save();beep('start');sess={keys:list.map(q=>q.key),list,mode:'chal',s,g,i:0,ok:0,hp:3,used:{},bad:[],item:0,map:{at:MS,pick:[null,null],road:[null,null],fog:-1}};nextQ()}
+function chGo(s){const g=S.grade;if(chDone(g,s))return chal();const list=s==='mat'?chMath(g):chText(g,s);S.ch[g+s]=[today(),0];save();beep('start');sess={keys:list.map(q=>q.key),list,mode:'chal',s,g,i:0,ok:0,hp:3,used:{},bad:[],item:0,map:{at:MS,face:1,pick:[null,null],road:[null,null],fog:-1}};nextQ()}
 const chMath=g=>shuf(Object.keys(BANK).filter(k=>BANK[k].g===g&&BANK[k].x&&live(k))).slice(0,CN8).map(k=>make(k));
 function chText(g,s){const C=KEYS.filter(k=>BANK[k].g===g&&BANK[k].s===s&&BANK[k].X),id=g+s;
  // 陷阱題：沒看過的優先
@@ -457,11 +457,11 @@ function chText(g,s){const C=KEYS.filter(k=>BANK[k].g===g&&BANK[k].s===s&&BANK[k
  return shuf(out)}
 function chEnd(){const {g,s,ok}=sess,n=sess.keys.length,left=sess.item;sess.item=0;const pass=sess.hp>0&&sess.i>=n,perf=pass&&ok===n,add=perf?2:pass?1:0;if(!sess.paid){sess.paid=1;S.ch[g+s]=[today(),add];S.star+=add*SU[g];save()}beep(pass?'win':'cry');if(add&&!still){setTimeout(()=>screen==='chend'&&beep('rare'),900);setTimeout(()=>screen==='chend'&&beep('star'),3100)}const bad=[...new Set(sess.bad)];
  show('chend',`<main class="card end">${pass?`<div class="scene pond"><canvas class="chest"></canvas><p class="bubble">${perf?'全部答對！送你兩顆星星。':'一路走來辛苦了！這顆星星送給你。'}</p></div>`:'<canvas class="chest"></canvas>'}<h1>${perf?'全部答對！':pass?'挑戰成功！':'差一點點'}</h1><p>答對 ${ok} 題，${add?`得到 ${add} 顆星`:'這次沒有得到星星，明天再來挑戰'}。</p>${sess.en?`<p class="dim">路上撿到 ${sess.en}% 能量。</p>`:''}${left?'<p class="dim">沒用到的題目提示已經消失了。</p>':''}${starBar(g)}${canRare()?'<button class="btn go" data-do="gachar">抽稀有扭蛋</button>':''}${bad.length?`<h2>這次放進錯題本</h2><ul class="bl">${bad.map(k=>`<li>${icon(BANK[k].s,22)}${esc(BANK[k].c)}</li>`).join('')}</ul>`:''}<div class="two"><button class="btn" data-do="home">回首頁</button><button class="btn ${canRare()?'':'go'}" data-do="chal">挑戰別科</button></div></main>`);
- const c=$('.chest'),ctx=fit(c,pass&&c.clientWidth<480?c.clientWidth/114:4),t0=performance.now();(function f(){if(screen!=='chend')return;const t=(performance.now()-t0)/1000,W=c.width,H=c.height;if(pass){pondScene(ctx,W,H,still?9:t,add);if(!still)loop=requestAnimationFrame(f);return}const gy=H-8,m=Math.round(W/2),z=!still&&pass;land(ctx,W,H,still?0:t,gy);bearDraw(ctx,pass?'joy':blk(t)?'blink':'sad',m-24,gy-13-(z?hop(t,.8,5):0),{...idle(t),a:pass?z&&hop(t,.8,5)<1?1:2:0,l:pass?0:ease(cl(t/.5))+(still?0:.15*Math.sin(t*2))});avatar(ctx,S.look,m+2,gy-29-(z?hop(t+.4,.8,5):0),pass?'joy':'sad',pass?0:{b:brt(t,1),l:-3});if(add)for(let i=0;i<add;i++)spr(ctx,ICON.star,m-6*add+i*13,3+(still?0:Math.round(Math.sin(t*4+i)*1.5)));if(!still)loop=requestAnimationFrame(f)})()}
+ const c=$('.chest'),ctx=fit(c,pass&&c.clientWidth<480?c.clientWidth/114:4),t0=performance.now();(function f(){if(screen!=='chend')return;const t=(performance.now()-t0)/1000,W=c.width,H=c.height;if(pass){pondScene(ctx,W,H,still?9:t,add);if(!still)loop=requestAnimationFrame(f);return}const gy=H-8,m=Math.round(W/2),z=!still&&pass;land(ctx,W,H,still?0:t,gy);bearDraw(ctx,pass?'joy':blk(t)?'blink':'sad',m-24,gy-13-(z?hop(t,.8,5):0),{...idle(t),a:pass?z&&hop(t,.8,5)<1?1:2:0,l:pass?0:ease(cl(t/.5))+(still?0:.15*Math.sin(t*2))});avatar(ctx,S.look,m+2,gy-29-(z?hop(t+.4,.8,5):0),pass?'joy':'sad',pass?0:{b:brt(t,1),l:-3});petDraw(ctx,S.look.p,m+27,gy-11);if(add)for(let i=0;i<add;i++)spr(ctx,ICON.star,m-6*add+i*13,3+(still?0:Math.round(Math.sin(t*4+i)*1.5)));if(!still)loop=requestAnimationFrame(f)})()}
 
 /* ═════ 挑戰地圖：8 題加兩個叉路，終點是老媽仙子的水池 ═════ */
-// 座標：x 是寬度比例，y 是像素（高 160）
-const MH=160,MS=[.1,146],MQ=[[.42,146],[.78,146],[.78,88],[.5,88],[.22,88],[.22,34],[.45,34],[.67,34]],ME=[[[.6,117],[.93,117]],[[.07,61],[.4,61]]],MZ=[.79,34],FORK=[2,5];
+// 座標：x 是寬度比例，y 是像素（高 212）。FX 是叉路中間的 x，FY 是岔開的高度和事件的高度
+const MH=212,MS=[.17,190],MQ=[[.42,190],[.72,190],[.72,118],[.48,118],[.24,118],[.24,44],[.43,44],[.61,44]],ME=[[[.54,153],[.91,153]],[[.09,81],[.42,81]]],MZ=[.75,44],FORK=[2,5],FX=[.72,.24],FY=[179,107];
 const ROAD={safe:{n:'花田小路',i:'flower',d:'比較安全，獎勵小一點',pt:8,good:.7,calm:.1},risk:{n:'山洞小路',i:'cave',d:'獎勵比較大，陷阱也多',pt:15,good:.5,calm:0}};
 Object.assign(ICON,{
  flower:['...........','...kkkk....','..kppppk...','.kppyyppk..','.kppyyppk..','..kppppk...','...kkkk.kk.','....kk.kGk.','.kk.kkkGk..','.kGkkGkk...','..kkkkk....'],
@@ -477,12 +477,17 @@ function chNext(){const m=sess.map;if(sess.hp<1)return chEnd();const q=mapQ(),f=
  if(f>=0&&!m.pick[f])return chFork(f);
  if(sess.i>=sess.keys.length)return mapWalk(MZ,chEnd);
  if(sess.list[sess.i].ex)return nextQ(1);
- mapWalk(MQ[q],()=>nextQ(1))}
+ const k=FORK.indexOf(q);mapWalk(MQ[q],()=>nextQ(1),'',k>=0?[[FX[k],ME[k][0][1]]]:[])}
 function chMap(html,label,lock){show('map',`<header class="top"><button class="ib" data-do="quit" aria-label="離開" ${lock?'style="visibility:hidden"':''}>×</button><h1>${SUBJ[sess.s]}挑戰</h1>${hearts()}</header><main><div class="mapw"><canvas class="mapc" role="img" aria-label="${label}"></canvas></div>${sess.item?`<p class="bag">${icon('bulb',33)}<span>帶著一個題目提示</span></p>`:''}${html}</main>`);
- const c=$('.mapc'),sc=Math.max(2,Math.floor(c.clientWidth/170));c.style.height=MH*sc+'px';const ctx=fit(c,c.clientWidth/Math.round(c.clientWidth/sc)),me=sess,t0=performance.now();
- (function f(){if(screen!=='map'||sess!==me||!c.isConnected)return;const t=still?0:(performance.now()-t0)/1000,m=me.map;let mv=0,flip=0;if(m.go){const u=cl((performance.now()-m.go.t0)/m.go.d);mv=u<1;flip=m.go.b[0]<m.go.a[0];m.at=[0,1].map(i=>m.go.a[i]+(m.go.b[i]-m.go.a[i])*u);if(u>=1){const cb=m.go.cb;m.go=null;mapDraw(ctx,c.width,c.height,t,0,flip);return cb()}}
-  mapDraw(ctx,c.width,c.height,t,mv,flip);if(!still)loop=requestAnimationFrame(f)})()}
-function mapWalk(to,cb,html=''){const m=sess.map;if(still){m.at=to;return cb()}const a=m.at,d=Math.hypot((to[0]-a[0])*190,to[1]-a[1]);m.go={a,b:to,d:Math.max(300,Math.min(1100,d*15)),t0:performance.now(),cb};chMap(html||`<p class="mapt">${sess.i>=sess.keys.length?'終點就在前面！':'往下一題前進……'}</p>`,'正在往前走',1);$('.mapc').onclick=()=>{if(m.go)m.go.d=1}}
+ const c=$('.mapc'),w0=$('main').clientWidth,wide=innerWidth>=860,sc=wide?(innerHeight>=740?3:2):Math.max(2,Math.min(3,Math.floor((w0-8)/170)));$('.mapw').style.width=(wide?190*sc:Math.min(w0-8,215*sc))+'px';c.style.height=MH*sc+'px';const ctx=fit(c,c.clientWidth/Math.round(c.clientWidth/sc)),me=sess,t0=performance.now();
+ (function f(){if(screen!=='map'||sess!==me||!c.isConnected)return;const now=performance.now(),t=still?0:(now-t0)/1000,m=me.map,W=c.width;let mv=0,cb=null;
+  if(m.go){const g=m.go,L=g.pts.slice(1).map((b,i)=>Math.hypot((b[0]-g.pts[i][0])*W,b[1]-g.pts[i][1])),tot=L.reduce((a,b)=>a+b,0)||1,u=cl((now-g.t0)/g.d);let d=tot*u,i=0;while(i<L.length-1&&d>L[i])d-=L[i++];const a=g.pts[i],b=g.pts[i+1],k=L[i]?Math.min(1,d/L[i]):1;m.at=[0,1].map(j=>a[j]+(b[j]-a[j])*k);if(Math.abs(b[0]-a[0])>.001)m.face=b[0]>a[0]?1:-1;mv=1;if(u>=1){m.at=g.pts.at(-1);cb=g.cb;m.go=null;mv=0}}
+  petStep(m,W,mv,now);mapDraw(ctx,W,c.height,t,mv);if(cb)return cb();if(!still)loop=requestAnimationFrame(f)})()}
+/* 寵物沿著主人走過的路跟在後面，停下來時站到旁邊 */
+function petStep(m,W,mv,now){const x=m.at[0]*W,y=m.at[1],H=m.hist=m.hist||[];if(!m.pt)m.pt={x:x-19,y,f:1,n:now};const l=H.at(-1);if(!l||Math.hypot(l[0]-x,l[1]-y)>=1)H.push([x,y]);if(H.length>400)H.shift();
+ const p=m.pt;let gx=x-m.face*19,gy=y;if(gx<9||gx>W-9)gx=x+m.face*19;if(mv){let d=0,i=H.length-1;while(i>0&&d<20){d+=Math.hypot(H[i][0]-H[i-1][0],H[i][1]-H[i-1][1]);i--}if(d>=20){gx=H[i][0];gy=H[i][1]}else{gx=p.x;gy=p.y}}
+ const dt=Math.min(.05,(now-p.n)/1000);p.n=now;const dx=gx-p.x,dy=gy-p.y,D=Math.hypot(dx,dy),s=still?D:Math.min(D,(mv?150:70)*dt);p.w=D>1.5;if(D>.01){p.x+=dx/D*s;p.y+=dy/D*s}if(Math.abs(dx)>1.5)p.f=dx>0?1:-1;else if(!p.w)p.f=x>p.x?1:-1}
+function mapWalk(to,cb,html='',via=[]){const m=sess.map;if(to[0]!==m.at[0])m.face=to[0]>m.at[0]?1:-1;if(still){m.at=to;return cb()}const pts=[m.at,...via,to];let d=0;for(let i=1;i<pts.length;i++)d+=Math.hypot((pts[i][0]-pts[i-1][0])*190,pts[i][1]-pts[i-1][1]);m.go={pts,d:Math.max(500,Math.min(1800,d*17)),t0:performance.now(),cb};chMap(html||`<p class="mapt">${sess.i>=sess.keys.length?'終點就在前面！':'往下一題前進……'}</p>`,'正在往前走',1);$('.mapc').onclick=()=>{if(m.go)m.go.d=1}}
 /* 叉路：起霧時看不到路牌 */
 function chFork(f){const m=sess.map,fog=m.fog===f;if(!m.road[f])m.road[f]=shuf(['safe','risk']);m.now=f;
  chMap(`<section class="card fork"><h2 tabindex="-1">${fog?'霧好濃，看不見路牌！':'前面有叉路，要走哪一條？'}</h2><div class="roads">${m.road[f].map((r,i)=>{const R=ROAD[r],side=i?'右邊':'左邊';return `<button class="btn road" data-do="road:${i}">${icon(fog?'fog':R.i,44)}<span><b>${fog?side+'的路':R.n}</b><small>${fog?'只能憑感覺選了':`${side}・${R.d}`}</small></span></button>`}).join('')}</div></section>`,fog?'地圖：叉路起了大霧':'地圖：前面分成左右兩條路')}
@@ -490,7 +495,7 @@ function chRoad(i){const m=sess.map,f=m.now;if(f==null||m.pick[f]||m.go)return;c
  if(r<R.good)e=!sess.item&&(!pts||Math.random()<.5)?'hint':pts?'pt':'calm';else if(r<R.good+calm)e='calm';else e=f===0&&Math.random()<.5?'fog':'more';
  if(e==='more'){const q=chExtra();if(q){q.ex=1;sess.list.splice(sess.i,0,q);sess.keys.splice(sess.i,0,q.key)}else e=f===0?'fog':'calm'}
  if(e==='fog')m.fog=f+1;if(e==='hint')sess.item=1;
- m.pick[f]={i,e};mapWalk(ME[f][i],()=>{if(e==='pt')gain(R.pt);m.pick[f].seen=1;chEvent(e,R)},`<p class="mapt">走進${m.fog===f?(i?'右':'左')+'邊的路':R.n}……</p>`)}
+ m.pick[f]={i,e};mapWalk(ME[f][i],()=>{if(e==='pt')gain(R.pt);m.pick[f].seen=1;chEvent(e,R)},`<p class="mapt">走進${m.fog===f?(i?'右':'左')+'邊的路':R.n}……</p>`,[[FX[f],FY[f]],[ME[f][i][0],FY[f]]])}
 function chEvent(e,R){beep({pt:'get',hint:'get',more:'no',fog:'no',calm:'tap'}[e]);const [ic,h,p,b]={
  pt:['bolt',`撿到 ${R.pt}% 能量！`,'已經加進抽獎能量裡了。','繼續前進'],
  hint:['bulb','撿到一個題目提示！','可以留到想用的那一題，會刪掉兩個錯的答案。這次挑戰結束就會消失。','收下，繼續前進'],
@@ -517,22 +522,90 @@ const DIG=['.o.oo..o..o.ooo','oo...o.o.o..ooo','oo...o.o...ooo.','o.oo.oooo..o..
 function dig(ctx,n,x,y,c){ctx.fillStyle=c;const g=DIG[n];for(let i=0;i<15;i++)if(g[i]==='o')ctx.fillRect(x+i%3,y+(i/3|0),1,1)}
 function pond(ctx,cx,cy,w,h,t){for(const [k,c] of [[2,'#8a7f72'],[1,'#b9aea0'],[0,'#3f9fc4'],[-1,'#6cc3dc']])for(let y=-h-k;y<=h+k;y++){const v=y/(h+k+.5),r=Math.round((w+k)*Math.sqrt(1-v*v));rq(ctx,c,cx-r,cy+y,r*2,1)}
  for(let i=0;i<4;i++){const u=(t*.35+i*.25)%1;rq(ctx,'#c8ecf3',cx-w*.7+((i*37)%(w*1.1)),cy-h*.6+i*h*.4,2+Math.round(3*Math.sin(u*3.14)),1)}}
-function mapDraw(ctx,W,H,t,mv,flip){const m=sess.map,c=SEAC[SEA],X=p=>Math.round(p[0]*W),q=mapQ(),done=i=>i<q;
- rq(ctx,c.gt,0,0,W,H);for(let i=0;i<W*.9;i++){const x=(i*53+i*i*7)%W,y=(i*31+i*i*3)%H;rq(ctx,i%6?c.b:c.fl[i%3],x,y,i%6?1:2,i%6?2:2)}
- for(const [x,y,z] of [[.27,18,0],[.05,20,1],[.93,72,1],[.6,64,0],[.7,60,1],[.22,122,1],[.07,112,0],[.36,116,0],[.97,150,0]])sTree(ctx,Math.round(x*W),y,SEA,z);
- const road=(a,b,off)=>{const x0=X(a),x1=X(b),n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(b[1]-a[1]))/2)||1;for(const [w,k] of [[7,off?c.b:'#a5814f'],[5,off?c.g:'#f3dfae']])for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=a[1]+(b[1]-a[1])*i/n;rq(ctx,k,x-(w>>1),y-(w>>1)+1,w,w-1)}};
- const S1=[[MS,MQ[0]],[MQ[0],MQ[1]],[MQ[2],MQ[3]],[MQ[3],MQ[4]],[MQ[5],MQ[6]],[MQ[6],MQ[7]],[MQ[7],MZ]],E=[];
- for(let f=0;f<2;f++)for(let i=0;i<2;i++){const o=m.pick[f]&&m.pick[f].i!==i;E.push([o?0:1,MQ[FORK[f]-1],ME[f][i],o],[o?0:1,ME[f][i],MQ[FORK[f]],o])}
- E.sort((a,b)=>a[0]-b[0]).forEach(e=>road(e[1],e[2],e[3]));S1.forEach(e=>road(...e));
- pond(ctx,Math.round(.91*W),32,Math.round(W*.07),7,t);
- rq(ctx,'#8a5a3a',X(MS)-9,MS[1]-12,2,13);rq(ctx,AP.r,X(MS)-7,MS[1]-12,7,5);
- MQ.forEach((p,i)=>{const x=X(p),y=p[1],d=done(i),n=i===q;disc(ctx,x,y+1,7,'#5d4a3a');disc(ctx,x,y,7,d?'#2f8553':n?'#a32c20':'#8a7f9a');disc(ctx,x,y,6,d?'#8fd694':n?'#ffcf4a':'#fffdf4');dig(ctx,i,x-1,y-3,PAL.k)});
- for(let f=0;f<2;f++)for(let i=0;i<2;i++){const p=m.pick[f],x=X(ME[f][i]),y=ME[f][i][1],off=p&&p.i!==i,fog=m.fog===f&&!(p&&p.seen);if(off)continue;const k=p&&p.seen?{pt:'bolt',hint:'bulb',more:'rock',fog:'fog',calm:'foot'}[p.e]:fog?'fog':m.road[f]?ROAD[m.road[f][i]].i:null;
-  rq(ctx,'#5d4a3a',x-8,y-7,16,16);rq(ctx,p&&p.seen?'#fff0b8':'#e4dcf6',x-7,y-6,14,13);if(k)spr(ctx,ICON[k],x-5,y-5);else{for(const [a,b,w,h] of [[-2,-4,5,2],[2,-3,2,3],[0,0,3,2],[0,1,2,1],[0,3,2,2]])rq(ctx,'#5b3fa8',x+a-1,y+b,w,h)}}
- if(m.fog===1&&!(m.pick[1]&&m.pick[1].seen))for(let i=0;i<9;i++){const x=W*(.02+.058*i)+Math.sin(t*.8+i)*4,y=50+(i*17)%25;ctx.globalAlpha=.88;disc(ctx,x,y+1,8,'#9aa9bd');disc(ctx,x,y,8,'#d3dbe6');disc(ctx,x+7,y+3,5,'#b9c5d4');ctx.globalAlpha=1}
- const x=Math.max(13,X(m.at)),y=Math.round(m.at[1])+2,j=mv?Math.floor(t*9)%2:0;ctx.fillStyle='rgba(43,35,64,.3)';ctx.fillRect(x-6,y,12,2);
- if(S.look.p){const px=flip?x+7:x-25;if(flip)petDraw(ctx,S.look.p,px,y-13-(mv?1-j:0));else{ctx.save();ctx.translate(px+18,0);ctx.scale(-1,1);petDraw(ctx,S.look.p,0,y-13-(mv?1-j:0));ctx.restore()}}
- if(flip&&mv){ctx.save();ctx.translate(x*2,0);ctx.scale(-1,1);avatar(ctx,S.look,x-12,y-29-j,'ok');ctx.restore()}else avatar(ctx,S.look,x-12,y-29-j,mv?'ok':'joy',mv||still?0:{b:brt(t)})}
+/* 四季配色：草地亮、草地、草地暗、草緣、樹暗、樹、樹亮 */
+const MC=[['#b5dc6c','#9bcf55','#7fb945','#3f9a4c','#a8446c','#ee8fb0','#fbc9d8'],['#aedb52','#93cb3f','#78b338','#2f9147','#17603f','#2f9a55','#6cc763'],['#dcc25c','#ccaa45','#b28d38','#8f7a2f','#8c3520','#d9682f','#f3a548'],['#f4f9fc','#dfeaf3','#bfd2e2','#7fa8c4','#17554e','#2f7f6c','#58a689']];
+const CLF=['#d0683f','#b5512f','#93402c','#6f2f27','#e58a55'];
+/* 地形：每一層用前緣和後緣的折線表示，前緣往下擠出懸崖，折線的方向決定受光 */
+const LAND=[
+ {b:[[.03,34],[.07,27],[.2,27],[.24,22],[.5,22],[.54,26],[.8,26],[.84,22],[.94,22],[.985,29]],f:[[.03,48],[.1,56],[.3,56],[.35,60],[.55,60],[.6,56],[.7,56],[.74,59],[.93,59],[.985,50]],h:31},
+ {b:[[.015,74],[.05,69],[.5,69],[.55,74]],f:[[.015,84],[.06,91],[.3,91],[.34,94],[.48,94],[.55,86]],h:18,sh:1},
+ {b:[[.02,106],[.06,99],[.55,99],[.6,103],[.9,103],[.965,110]],f:[[.02,124],[.09,131],[.27,131],[.32,135],[.4,135],[.45,131],[.88,131],[.965,122]],h:27,sh:1},
+ {b:[[.43,146],[.47,141],[.93,141],[.985,147]],f:[[.43,158],[.48,164],[.64,164],[.68,167],[.8,167],[.84,164],[.94,164],[.985,157]],h:16,sh:1},
+ {b:[[.03,178],[.08,172],[.38,172],[.42,170],[.95,170],[.985,175]],f:[[.03,193],[.09,199],[.36,199],[.41,202],[.62,202],[.67,199],[.91,199],[.985,192]],h:14,sh:1}];
+const LAD=[[.54,163,178],[.91,163,178],[.72,130,147],[.09,90,104],[.42,92,104],[.24,55,75]];
+const edgeY=(L,x)=>{if(x<L[0][0]||x>L.at(-1)[0])return null;for(let i=1;i<L.length;i++)if(x<=L[i][0]){const [a,b]=[L[i-1],L[i]],s=(b[1]-a[1])/((b[0]-a[0])||1);return [a[1]+(x-a[0])*s,s]}};
+const rnd=n=>()=>(n=n*16807%2147483647)/2147483647;
+function mTree(ctx,x,y,s,k){const C=MC[s];x|=0;y|=0;ctx.fillStyle='rgba(20,50,50,.28)';ctx.fillRect(x-4,y-1,11,2);ctx.fillRect(x-2,y+1,8,1);
+ if(s===3||k===2){const g=s===3?C:MC[1];rq(ctx,'#6b4530',x-1,y-3,2,4);for(let r=0;r<3;r++)for(let j=0;j<5;j++){const w=1+r+(j*1.1|0),Y=y-16+r*4+j;rq(ctx,g[4],x-w-1,Y,w*2+2,1);rq(ctx,j>2?g[4]:g[5],x-w,Y,w*2,1);if(s===3&&j<2+(r>0?0:1))rq(ctx,'#fff',x-w,Y,w*2-(j?1:0),1);else rq(ctx,g[6],x-w,Y,Math.max(1,w-1),1)}return}
+ const R=k?6:5;rq(ctx,'#5f3b28',x-1,y-4,3,5);rq(ctx,'#94603c',x-1,y-4,1,4);const cy=y-4-R;disc(ctx,x,cy+1,R+1,C[4]);disc(ctx,x-R+1,cy+2,3,C[4]);disc(ctx,x+R-1,cy+2,3,C[4]);disc(ctx,x,cy,R,C[5]);disc(ctx,x-R+1,cy+1,2,C[5]);disc(ctx,x-1,cy-1,R-2,C[6]);
+ for(const [a,b] of [[-3,1],[1,2],[3,-1],[0,-1],[-1,3]])rq(ctx,C[5],x+a,cy+b,2,1);for(const [a,b] of [[2,3],[-4,3],[4,1]])rq(ctx,C[4],x+a,cy+b,1,1);rq(ctx,'#fff8d8',x-3,cy-R+2,2,1)}
+function mRock(ctx,x,y,c=['#e9f3f4','#a9cdd6','#5f93a5']){x|=0;y|=0;for(let j=0;j<6;j++){const w=1+j;rq(ctx,c[1],x-w,y-6+j,w*2,1);rq(ctx,c[0],x-w,y-6+j,Math.max(1,w-1),1);rq(ctx,c[2],x+Math.ceil(w/2),y-6+j,w-Math.ceil(w/2),1)}}
+function mCloud(ctx,x,y,w){x=Math.round(x);y=Math.round(y);const h=w>22?9:7,b=(c,a,o,W,H)=>{rq(ctx,c,x+a+1,y+o,W-2,H);rq(ctx,c,x+a,y+o+1,W,H-2)};b('#b9cfca',0,h-4,w,6);b('#dfe6d2',0,h-5,w,6);b('#f8f6e4',w*.18|0,0,w*.5|0,h);b('#f8f6e4',1,h-5,w-3,4);b('#fffef4',(w*.18|0)+1,1,(w*.35)|0,3)}
+/* 海面 */
+function mSea(ctx,W,H){rq(ctx,'#137f96',0,0,W,H);for(let y=2,k=0;y<H;y+=5,k++)for(let x=(k%2)*5-2;x<W;x+=10){rq(ctx,'#2a97aa',x,y,2,1);rq(ctx,'#2a97aa',x+2,y+1,3,1);rq(ctx,'#2a97aa',x+5,y,1,1)}}
+function mLand(ctx,W,L,s,n){const C=MC[s],x0=Math.round(L.f[0][0]*W),x1=Math.round(L.f.at(-1)[0]*W),R=rnd(77+n*13);let nx=x0,sd=n%3;const col=x=>{const u=Math.max(L.f[0][0],Math.min(L.f.at(-1)[0],x/W));const a=edgeY(L.f,u),b=edgeY(L.b,Math.max(L.b[0][0],Math.min(L.b.at(-1)[0],u)));return [Math.round(b[0]),Math.round(a[0]),a[1]]};
+ ctx.fillStyle='rgba(6,40,66,.34)';for(let x=x0;x<=x1;x++){const [t,b]=col(x);ctx.fillRect(x+6,t+8,1,b-t+L.h-3)}
+ for(let x=x0;x<=x1;x++){const [t,b,sl]=col(x),e=Math.min(x-x0,x1-x),h=L.h,f=sl>8?0:sl<-8?2:1;
+  // 懸崖：受光面、正面、背光面
+  while(x>=nx){nx+=9+(R()*13|0);sd=(sd+1+(R()*2|0))%3}const g=Math.min(2,Math.max(0,f===1?[1,0,1][sd]+(sd===2?1:0):f)),z=nx-x;rq(ctx,CLF[g],x,b,1,h);if(z===1)rq(ctx,CLF[2],x,b,1,h);if(z===2&&g<2)rq(ctx,CLF[g+1],x,b+4,1,h-4);if(z>7&&g===0&&nx-x===8)rq(ctx,CLF[4],x,b+3,1,h>>1);
+  rq(ctx,CLF[Math.min(3,g+1)],x,b+h-3-((x*3)%5>2?1:0),1,4);
+  for(let y=b+5;y<b+h-1;y++){const q=(x*31+y*17+((x*y)%7)*11)%97;if(q===0)rq(ctx,CLF[3],x,y,1,1);else if(q===1)rq(ctx,CLF[4],x,y,1,1)}
+  rq(ctx,CLF[3],x,b+h-1,1,1);if((x+n)%3)rq(ctx,'#d5f2ef',x,b+h,1,1);if((x+n)%5<2)rq(ctx,'#7fcbd2',x,b+h+1,1,1);
+  // 草地
+  rq(ctx,C[1],x,t,1,b-t);rq(ctx,L.sh?C[2]:C[0],x,t,1,L.sh?3:1);rq(ctx,C[0],x,b-2,1,1);rq(ctx,C[3],x,b-1,1,2+((x*5+n)%4===0?1:0));rq(ctx,'rgba(50,20,25,.42)',x,b+1+((x*5+n)%4===0?1:0),1,2);if(e<1){rq(ctx,C[3],x,t,1,b-t)}}
+ // 草地明暗塊、草叢
+ for(let i=0;i<W*.32;i++){const x=x0+3+(R()*(x1-x0-8)|0),[t,b]=col(x),y=t+4+(R()*(b-t-7)|0),k=R();if(k<.45){rq(ctx,C[0],x,y,4+(k*8|0),1);rq(ctx,C[0],x+1,y+1,3,1)}else if(k<.7){rq(ctx,C[2],x,y,3,1);rq(ctx,C[2],x+1,y-1,1,1)}else if(k<.88){rq(ctx,C[3],x,y,1,2);rq(ctx,C[3],x+2,y,1,2);rq(ctx,C[2],x+1,y+1,1,1)}else if(s<3){rq(ctx,['#fff','#ffcf4a','#f58fae'][i%3],x,y,2,2);rq(ctx,'#e8973a',x,y,1,1)}else rq(ctx,'#fff',x,y,4,2)}}
+/* 小徑：沿折線蓋圓點，經過懸崖的地方改成梯子 */
+const inLad=(x,y,W)=>LAD.some(l=>Math.abs(l[0]*W-x)<1.5&&y>l[1]-1&&y<l[2]);
+function mRoads(ctx,W,m,s){const seg=[[MS,MQ[0],MQ[1]],[MQ[2],MQ[3],MQ[4]],[MQ[5],MQ[6],MQ[7],MZ]],dim=[];for(const f of [0,1]){const X=FX[f],[a,b]=FY[f]===undefined?[]:[FY[f],ME[f][0][1]],q=MQ[FORK[f]-1],z=MQ[FORK[f]];seg.push([q,[X,a]],[[X,b],z]);for(const i of [0,1]){const e=ME[f][i];(m.pick[f]&&m.pick[f].i!==i?dim:seg).push([[X,a],[e[0],a],e,[X,b]])}}
+ const each=(L,fn)=>L.forEach(P=>{for(let i=1;i<P.length;i++){const [a,b]=[P[i-1],P[i]],x0=a[0]*W,x1=b[0]*W,n=Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(b[1]-a[1])))||1;for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=a[1]+(b[1]-a[1])*k/n;if(!inLad(x,y,W))fn(Math.round(x),Math.round(y),k)}}});
+ const C=MC[s];each(dim,(x,y)=>disc(ctx,x,y,3,C[2]));each(seg,(x,y)=>{disc(ctx,x,y+1,4,s===3?'#8ea9be':C[3])});each(seg,(x,y)=>disc(ctx,x,y,4,'#d3a35a'));each(seg,(x,y)=>disc(ctx,x,y,3,'#f5dc97'));each(seg,(x,y,k)=>{if(k%9===3)rq(ctx,'#ddb56c',x-1+(k%2)*2,y,2,1);if(k%13===5)rq(ctx,'#fff1c4',x-1,y-2,2,1)});
+ for(const [p,a,b] of LAD){const x=Math.round(p*W),off=dim.some(P=>Math.abs(P[2][0]-p)<.001);ctx.fillStyle='rgba(40,15,25,.35)';ctx.fillRect(x-2,a,8,b-a);for(const k of [-4,3])rq(ctx,off?'#8a6a58':'#fbeecb',x+k,a-2,2,b-a+3);for(const k of [-3,4])rq(ctx,off?'#6d5146':'#c69a6a',x+k,a-2,1,b-a+3);for(let y=a;y<b;y+=4){rq(ctx,off?'#8a6a58':'#fbeecb',x-2,y,5,1);rq(ctx,off?'#6d5146':'#b98757',x-2,y+1,5,1)}}}
+function mHouse(ctx,x,y,s){rq(ctx,'rgba(20,50,50,.3)',x-8,y-1,21,3);rq(ctx,'#7a4a30',x-8,y-10,16,11);for(let i=0;i<4;i++){rq(ctx,'#a96b3e',x-8,y-10+i*3,16,2);rq(ctx,'#c98850',x-8,y-10+i*3,5,1)}rq(ctx,'#3b2a30',x-2,y-7,5,8);rq(ctx,'#e8ba4c',x+1,y-4,1,1);rq(ctx,'#5d3d28',x-7,y-8,4,4);rq(ctx,'#ffe27a',x-6,y-7,2,2);
+ const r=s===3?['#fff','#dfeaf3','#a9bfd2']:['#ef7a5e','#cb4a3a','#8d3036'];for(let j=0;j<8;j++){const w=3+j;rq(ctx,r[2],x-w,y-18+j,w*2+1,1);rq(ctx,r[1],x-w,y-18+j,w*2-2,1);rq(ctx,r[0],x-w,y-18+j,w,1)}rq(ctx,'#7a4a30',x+4,y-20,3,5);rq(ctx,'#a96b3e',x+4,y-20,2,4)}
+/* 不會動的部分先畫好存起來 */
+const mapC={k:'',c:null};
+function mapBase(W,H,m){const s=SEA,k=[W,H,s,m.pick.map(p=>p?p.i:'-').join(),JSON.stringify(m.road)].join('|');if(mapC.k===k)return mapC.c;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),X=p=>Math.round(p*W);mSea(x,W,H);
+ for(const [a,b] of [[.03,17],[.12,10],[.37,13],[.66,12],[.965,64],[.04,169],[.36,164],[.975,136],[.985,166]]){rq(x,'#0d6a80',X(a)-7,b,15,2);rq(x,'#bfe9ea',X(a)-7,b-1,14,1);mRock(x,X(a),b)}
+ LAND.forEach((L,n)=>{mLand(x,W,L,s,n);
+  if(n===0){// 瀑布
+   const a=X(.89);rq(x,'#1f8fae',a-5,46,10,13);rq(x,'#43b9d0',a-4,46,8,14);rq(x,'#2f9fc0',a-5,59,10,33);rq(x,'#93402c',a-6,60,1,30);rq(x,'#93402c',a+5,60,1,30)}});
+ // 樹、草叢：避開小徑、關卡、梯子
+ const R=rnd(4242+s),bad=[];const add=(a,b,d)=>bad.push([a*W,b,d]);for(let i=0;i<=40;i++){const u=i/40;add(.17+.55*u,190,8);add(.24+.48*u,118,8);add(.24+.51*u,44,8);add(.54+.37*u,179,7);add(.09+.33*u,107,7);add(.54+.37*u,153,8);add(.09+.33*u,81,8)}for(const [p,a,b] of LAD)for(let y=a-6;y<=b+8;y+=3)add(p,y,12);add(.89,44,17);add(.06,186,13);for(const e of ME.flat()){add(e[0],e[1],14);add(e[0],e[1]-8,17)}
+ const T=[];LAND.forEach((L,n)=>{const n0=[34,14,30,16,34][n]*W/170;for(let i=0;i<n0*7&&T.filter(t=>t[4]===n).length<n0;i++){const u=L.f[0][0]+.03+R()*(L.f.at(-1)[0]-L.f[0][0]-.06),b=edgeY(L.b,Math.max(L.b[0][0],u)),f=edgeY(L.f,u);if(!b||!f)continue;const y=b[0]+(n?2:3)+R()*(f[0]-b[0]-6),px=u*W;if(bad.some(o=>Math.abs(o[0]-px)<o[2]&&y>o[1]-5&&y<o[1]+(o[2]>8?o[2]:15)))continue;if(T.some(t=>Math.abs(t[0]-px)<8&&Math.abs(t[1]-y)<5))continue;T.push([px,y,R(),i,n])}});
+ const D=T.map(t=>[t[1],()=>{const [a,b,q]=t;if(q<.74)mTree(x,a,b,s,q<.18?2:q<.46?1:0);else if(q<.88){const C=MC[s];disc(x,a,b-2,4,C[4]);disc(x,a,b-3,3,C[5]);rq(x,C[6],a-2,b-5,3,1);rq(x,s===3?'#fff':'#ef5d4e',a+1,b-3,1,1);rq(x,s===3?'#fff':'#ef5d4e',a-2,b-2,1,1)}else mRock(x,a,b,['#f0c890','#cf8f54','#8a4f2d'])}]);
+ mRoads(x,W,m,s);D.push([186,()=>mHouse(x,X(.065),187,s)]);
+ // 叉路風景：花田或山洞
+ for(const f of [0,1])for(const i of [0,1]){const e=ME[f][i],o=m.pick[f]&&m.pick[f].i!==i,r=m.road[f]&&!(m.fog===f)&&!o?m.road[f][i]:'';if(r==='risk')D.push([e[1]-9,()=>{const a=X(e[0]),b=e[1]-7;for(let q=0;q<15;q++){const w=Math.round(12*Math.sqrt(1-(q/15.5)**2));rq(x,'#4d4a63',a-w-1,b-q-1,w*2+2,2);rq(x,'#a7a2bd',a-w,b-q,w*2,1);rq(x,'#d8d3e6',a-w,b-q,4,1);rq(x,'#77718f',a+w-3,b-q,3,1);const v=q<11?Math.round(8*Math.sqrt(1-(q/11.5)**2)):0;if(v)rq(x,'#1f1726',a-v,b-q,v*2,1)}for(const [q,z] of [[-9,-4],[-6,-10],[4,-12],[8,-5]])rq(x,'#77718f',a+q,b+z,2,1)}]);if(r==='safe')for(let q=0;q<9;q++)D.push([e[1]-3,()=>{const a=X(e[0])-13+(q*29%27),b=e[1]-9+(q*5%6),k=['#ff8fb0','#fff','#ffcf4a'][q%3];rq(x,'#2f8553',a+1,b+2,1,3);rq(x,k,a,b,3,3);rq(x,'#e8973a',a+1,b+1,1,1)}])}
+ D.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());
+ // 終點水池
+ {const a=X(.89);for(let q=0;q<14;q++){const b=q/14*6.283,rx=Math.round(W*.062)+3;rq(x,'#7d7690',a+Math.cos(b)*rx-2,43+Math.sin(b)*8-1,5,4);rq(x,'#cfc8da',a+Math.cos(b)*rx-2,42+Math.sin(b)*8-1,4,3);rq(x,'#fff',a+Math.cos(b)*rx-2,42+Math.sin(b)*8-1,2,1)}}
+ mapC.k=k;return mapC.c=c}
+/* 走路：原圖面向左，往右走要翻面；兩隻腳前後交替 */
+function walker(ctx,x,y,face,mv,t){const c=avBuf(S.look,mv?'walk':'joy'),p=mv?fl(t*9)%4:-1,b=mv?p%2:still?0:brt(t),k=OY+31,h=OX+10,D=[[-2,0,2,0],[0,-2,0,0],[2,0,-2,0],[0,0,0,-2]][p]||[0,0,0,0];ctx.save();ctx.translate(x,y-29-AY);if(face>0)ctx.scale(-1,1);const P=(sx,sy,w,q,dx,dy)=>ctx.drawImage(c,sx,sy,w,q,sx-20+dx,sy+dy,w,q);
+ if(mv){P(0,k,h,GH-k,D[0],D[1]);P(h,k,GW-h,GH-k,D[2],D[3]);P(0,OY+13,GW,k-OY-13,0,b?-1:0);P(0,0,GW,OY+13,-1,b?-1:0)}else{P(0,OY+24,GW,GH-OY-24,0,0);P(0,0,GW,OY+24,0,b)}ctx.restore()}
+function petAt(ctx,x,y,face,mv,t){const j=mv?Math.round(Math.abs(Math.sin(t*11))*2):0;ctx.save();ctx.translate(Math.round(x),0);if(face>0)ctx.scale(-1,1);petDraw(ctx,S.look.p,-9,Math.round(y)-13-j);ctx.restore()}
+function mapDraw(ctx,W,H,t,mv){const m=sess.map,X=p=>Math.round(p*W),q=mapQ();ctx.drawImage(mapBase(W,H,m),0,0);
+ // 水：閃光、瀑布、小船
+ for(let i=0;i<12;i++){const u=(t*.5+i*.37)%1;if(u<.45){const [a,b]=[[.05,160],[.2,163],[.32,157],[.27,168],[.66,96],[.74,92],[.95,97],[.4,8],[.75,14],[.2,18],[.6,209],[.985,205]][i];rq(ctx,'#c9f3f1',X(a)+Math.round(u*6),b,3,1)}}
+ {const a=X(.89);for(let i=0;i<9;i++){const y=47+((i*5+t*22)%43);rq(ctx,i%2?'#d5f6f6':'#8bdce6',a-4+(i*3)%8,y,1,4)}for(let i=0;i<6;i++)rq(ctx,i%2?'#fff':'#c9f3f1',a-8+i*3+Math.round(Math.sin(t*5+i)),89+(i%2)+Math.round(Math.sin(t*7+i*2)),3,2)}
+ {const a=X(.19)+Math.round(Math.sin(t*.5)*6),b=164+Math.round(Math.sin(t*1.8));rq(ctx,'#0d6a80',a-8,b+1,18,1);rq(ctx,'#6e412d',a-7,b-3,14,2);rq(ctx,'#a96b3e',a-6,b-1,12,2);rq(ctx,'#c98850',a-7,b-3,14,1);rq(ctx,'#5d3d28',a,b-14,1,11);for(let j=0;j<9;j++){rq(ctx,'#fff6dc',a+1,b-13+j,Math.min(j+1,6),1);if(j>1)rq(ctx,'#ef8a6a',a-j*.5-1,b-13+j,j*.5+1,1)}rq(ctx,'#ef5d4e',a,b-16,3,2)}
+ // 終點水池
+ {const a=X(.89),w=Math.round(W*.062);for(let y=-6;y<=6;y++){const r=Math.round(w*Math.sqrt(1-(y/6.6)**2));rq(ctx,y<-3?'#2787a8':'#4cc3da',a-r,42+y,r*2,1)}for(let i=0;i<3;i++)rq(ctx,'#d5f6f6',a-w*.6+((i*9+t*3)%(w*1.1)),39+i*3,4,1);const b=34+Math.round(Math.sin(t*2)*1.5);spr(ctx,ICON.star,a-5,b-8);for(let i=0;i<5;i++){const u=(t*.6+i*.2)%1;rq(ctx,i%2?'#fff':'#ffe27a',a-9+(i*47)%19,40-u*26,1,1)}}
+ // 起點旗子
+ {const a=X(MS[0])-7;rq(ctx,'#5d3d28',a,172,2,14);rq(ctx,'#fbeecb',a,172,1,13);const w=Math.floor(t*3)%2;rq(ctx,'#d8402f',a+2,172,8,6);rq(ctx,'#ff7e6a',a+2,172,8,2);rq(ctx,'#a32c20',a+7+w,176,2,2)}
+ // 關卡
+ MQ.forEach((p,i)=>{const x=X(p[0]),y=p[1],d=i<q,n=i===q,C=d?['#1f6a42','#63bd74','#b6edb0']:n?['#a03a14','#ffb52e','#ffe88a']:['#5b5470','#ddd6e6','#fffdf4'];if(n&&!still){const u=t%1.4/1.4;ctx.globalAlpha=1-u;for(let k=0;k<16;k++)rq(ctx,'#fff3b0',x+Math.cos(k*.393)*(8+u*6)-1,y+Math.sin(k*.393)*(7+u*5),2,2);ctx.globalAlpha=1}ctx.fillStyle='rgba(40,25,40,.35)';ctx.fillRect(x-6,y+6,14,3);disc(ctx,x,y+2,8,C[0]);disc(ctx,x,y,8,C[0]);disc(ctx,x,y,7,C[1]);disc(ctx,x,y-1,6,C[2]);dig(ctx,i,x-1,y-3,PAL.k)});
+ // 叉路事件牌
+ for(let f=0;f<2;f++)for(let i=0;i<2;i++){const p=m.pick[f],x=X(ME[f][i][0]),y=ME[f][i][1],off=p&&p.i!==i,fog=m.fog===f&&!(p&&p.seen);if(off)continue;const seen=p&&p.seen,k=seen?{pt:'bolt',hint:'bulb',more:'rock',fog:'fog',calm:'foot'}[p.e]:m.road[f]&&!fog?ROAD[m.road[f][i]].i:'',lit=seen||k;
+  ctx.fillStyle='rgba(40,25,40,.35)';ctx.fillRect(x-6,y+7,15,3);rq(ctx,'#3d2f6b',x-8,y-9,17,18);rq(ctx,lit?'#dfa42b':'#6d4fc9',x-7,y-8,15,16);rq(ctx,lit?'#fff3c9':'#8a6fd1',x-7,y-8,15,13);rq(ctx,lit?'#fff':'#c9b6f5',x-7,y-8,15,1);rq(ctx,lit?'#fff':'#c9b6f5',x-7,y-8,1,13);if(k)spr(ctx,ICON[k],x-5,y-7);else for(const [a,b,w,h] of [[-3,-5,6,2],[2,-4,2,4],[-1,-1,4,2],[-1,0,2,2],[-1,3,2,1]]){rq(ctx,'#3d2f6b',x+a+1,y+b+1,w,h);rq(ctx,'#fff',x+a,y+b,w,h)}}
+ // 主人和寵物：站得比較前面的後畫
+ const x=Math.max(12,Math.min(W-12,X(m.at[0]))),y=Math.round(m.at[1])+3,pt=m.pt,me=()=>{ctx.fillStyle='rgba(43,25,50,.35)';ctx.fillRect(x-7,y-1,14,3);ctx.fillRect(x-5,y+2,10,1);walker(ctx,x,y,m.face,mv,t)},pe=()=>{if(!S.look.p)return;ctx.fillStyle='rgba(43,25,50,.3)';ctx.fillRect(Math.round(pt.x)-7,Math.round(pt.y)+2,14,2);petAt(ctx,pt.x,pt.y+3,pt.f,pt.w,t)};if(pt.y>m.at[1]){me();pe()}else{pe();me()}
+ // 霧：只蓋住叉路，不擋主人
+ if(m.fog===1&&!(m.pick[1]&&m.pick[1].seen))for(let i=0;i<8;i++){const e=ME[1][i%2],a=X(e[0])-20+(i*11)%22+Math.sin(t*.7+i)*4;ctx.globalAlpha=.92;mCloud(ctx,a,e[1]-17+(i*7)%19,20+i%3*3);ctx.globalAlpha=1}
+ // 雲框
+ for(const [a,b,w,v] of [[-.05,-3,34,1],[.1,3,20,1.4],[.9,-4,34,-1],[.72,1,18,-1.5],[-.07,140,24,.8],[.95,204,26,-1],[-.04,204,30,1],[.47,-5,24,1.2]])mCloud(ctx,a*W+Math.sin(t*.22*v+a*9)*5,b,w);
+ if(!still&&SEA!==1)for(let i=0;i<W/9;i++){const v=6+(i*5)%6,Y=((i*29.7)%H+t*v)%H,Z=((i*47.3+Math.sin(t+i)*4+t*3)%W);rq(ctx,SEA===3?'#fff':SEA===0?'#fbd3df':'#f3a548',Z,Y,i%3?1:2,1)}}
 /* 老媽仙子：捲捲頭、粉紅禮服、白圍裙、星星魔杖 */
 let fairyC=null;
 function fairyBuf(){if(fairyC)return fairyC;const c=document.createElement('canvas');c.width=52;c.height=GH;const x=c.getContext('2d'),q=(k,a,b,w=1,h=1)=>{x.fillStyle=k;x.fillRect(a,b,w,h)};
@@ -554,7 +627,7 @@ function pondScene(ctx,W,H,t,add){const gy=H-14,ax=Math.round(W*.02),sx=W-33,cx=
  else if(!still)for(let i=0;i<5;i++)rq(ctx,'#e6f7fb',cx-8+i*4,wy-((t*14+i*5)%9),2,2);
  if(t>.7&&t<1.5&&!still)for(let i=0;i<12;i++){const u=(t-.7)/.8,v=(i-5.5)*3.2;rq(ctx,i%2?'#a9e2ee':'#fff',cx+v*u*1.3,wy-(18+i%4*5)*Math.sin(u*3.14),2,2)}
  signDraw(ctx,sx,gy+4);const got=t>3.1;if(S.look.p){ctx.save();ctx.translate(ax+38,0);ctx.scale(-1,1);petDraw(ctx,S.look.p,0,gy-5-(got&&!still?hop(t,.7,4):0));ctx.restore()}
- avatar(ctx,S.look,ax,gy-21-(got&&!still?hop(t,.9,4):0),t<.7?'ok':'joy',got?0:{b:brt(t)});
+ {const hy=got&&!still?hop(t,.9,4):0;ctx.save();ctx.translate((ax+12)*2,0);ctx.scale(-1,1);avatar(ctx,S.look,ax,gy-21-hy,t<.7?'ok':'joy',got?0:{b:brt(t)});ctx.restore()}
  for(let i=0;i<add;i++){const u=ease(cl((t-2.2-i*.35)/.9));if(u<=0)continue;const x0=cx+4,y0=gy-40,x1=ax+7+(add>1?i*13-6:0),y1=gy-42;spr(ctx,ICON.star,Math.max(0,x0+(x1-x0)*u),y0+(y1-y0)*u-16*Math.sin(u*3.14)+(u>=1&&!still?Math.round(Math.sin(t*4+i)):0))}}
 
 /* ═════ 衣櫃 ═════ */
