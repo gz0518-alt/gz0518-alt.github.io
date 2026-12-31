@@ -73,7 +73,7 @@ textarea{width:calc(100% - 8px);margin:8px 4px 16px;padding:10px;background:#fff
 .got{display:flex;flex-wrap:wrap;align-items:center;gap:14px;text-align:left;background:#fff0b8;padding:14px;margin:4px 4px 20px;box-shadow:0 -4px 0 var(--k),0 4px 0 var(--k),-4px 0 0 var(--k),4px 0 0 var(--k);animation:show 0s 4.6s both}.got div{flex:1 1 150px;min-width:0}.got h2{margin:0 0 4px}.got .btn{flex:1 1 100%;text-align:center}.got .btn:disabled{color:var(--dim)}.gn{margin:0 4px 14px}
 .ct{grid-template-columns:repeat(6,1fr)}.its.gi{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}.gi .it{justify-content:flex-start;padding:10px 8px}.gd{font-size:16px;line-height:1.35;color:var(--dim)}
 /* 錄音室 */
-.nt{margin:22px 4px 4px auto}
+.hf{display:flex;align-items:center;justify-content:space-between;margin:22px 4px 4px;font-size:16px}.hf .nt{margin:0}.vno{margin-top:26px;font-size:16px}
 .std{height:320px;margin-bottom:0}.scr-studio .stp{width:calc(100% - 8px);margin:22px 4px 0}.scr-studio h2{margin:24px 4px 14px}.sgs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:4px 4px 24px}.sgs b{font-size:20px;display:block}.sgs [aria-pressed=true]{background:var(--yel);border-bottom-color:#d99f22}.sgs [aria-pressed=true] small{color:#4d3b12}.sgb{border:0;width:calc(100% - 8px);margin:0 4px}
 @media(max-width:480px){.roads{gap:16px 14px}.road{flex-direction:column;text-align:center;gap:8px;padding:12px 8px}.pond{height:316px}#app{padding:12px 14px 32px}.card{padding:16px}.opts{gap:16px 14px}.opt{font-size:19px;padding:10px;gap:9px}.stem{font-size:22px}.subs{grid-template-columns:1fr 1fr 1fr;gap:16px 14px}.sub{font-size:18px;padding:14px 2px 10px}.sub small{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*:before{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}.bs{animation:none}}
@@ -1167,6 +1167,8 @@ async function unlock(rawKey){const P=window.PAYLOAD,k=await crypto.subtle.impor
 async function derive(code){const P=window.PAYLOAD,m=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(P.salt),iterations:P.iter},m,256))}
 let code='',busy=false;
 function lockScreen(msg){show('lock',`${lockFor?'<header class="top"><button class="ib" data-do="home" aria-label="回首頁">←</button><h1>家長專區</h1></header>':''}<main class="card lock"><div class="lk">${icon('lock',66)}</div><h1>請輸入通關碼</h1><p class="dim" role="status">${msg||(lockFor?'家長專用，請再輸入一次。':'這台裝置只要輸入一次。')}</p><div class="dots" aria-label="已輸入 ${code.length} 位">${[0,1,2,3,4,5].map(i=>`<i class="${i<code.length?'on':''}"></i>`).join('')}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'','0','←'].map(k=>k===''?'<span></span>':`<button class="btn" data-do="key:${k}"${k==='←'?' aria-label="刪除一位"':''}>${k}</button>`).join('')}</div></main>`)}
+/* 版本號：日期加當天第幾版，每次上線都要改，sw.js 的快取名稱也要一起換 */
+const VER='2026.12.31-2';
 /* ═════ 首頁 ═════ */
 let sess=null,setup=null;
 function home(){lockFor='';code='';setSea();const vb=vBonus(),g=S.grade,due=dueKeys(g).length,wn=wrongKeys(g).length,gr=Object.keys(S.grad).filter(k=>BANK[k]&&BANK[k].g===g).length;
@@ -1177,7 +1179,7 @@ function home(){lockFor='';code='';setSea();const vb=vBonus(),g=S.grade,due=dueK
  <button class="btn daily" data-do="daily">${icon('bolt',44)}<span><b>今日易錯 10 題</b><small>各科混合，先考你最容易錯的</small></span></button>
  <button class="btn chb" data-do="chal">${icon('sword',44)}<span><b>挑戰模式</b><small>${canRare()?'星星集滿了，可以抽稀有扭蛋！':chLeft(g)?`今天還有 ${chLeft(g)} 科可以挑戰`:'今天都挑戰完了，明天再來'}</small></span></button>
  <h2>選一個科目</h2><div class="subs">${ORDER[g].map(s=>`<button class="btn sub" data-do="subject:${s}">${icon(s)}<span>${SUBJ[s]}</span></button>`).join('')}</div>
- <button class="btn wb" data-do="wrong">${icon('book',44)}<span><b>錯題本</b><small>${wn?`${wn} 個觀念要加強`:'目前是空的'}${gr?`，已畢業 ${gr} 個`:''}</small></span></button>${vBtn()}</main><button class="ib nt" data-do="studio" aria-label="錄音室">${icon('note',33)}</button>`);if(vb)beep('star');
+ <button class="btn wb" data-do="wrong">${icon('book',44)}<span><b>錯題本</b><small>${wn?`${wn} 個觀念要加強`:'目前是空的'}${gr?`，已畢業 ${gr} 個`:''}</small></span></button>${vBtn()}</main><div class="hf"><span class="dim">版本 ${VER}</span><button class="ib nt" data-do="studio" aria-label="錄音室">${icon('note',33)}</button></div>`);if(vb)beep('star');
  const c=$('.scene canvas');let ctx=fit(c,4),lw=c.clientWidth;const t0=performance.now();(function f(){if(screen!=='home')return;if(c.clientWidth!==lw){lw=c.clientWidth;ctx=fit(c,4)}const t=(performance.now()-t0)/1000,W=c.width,H=c.height,gy=H-9;land(ctx,W,H,still?0:t,gy);{const hi0=!still&&t<1.6;bearDraw(ctx,hi0?'joy':blk(t)?'blink':due&&t%9<2.4?'wow':'ok',5,gy-14,still?{}:{...idle(t),a:hi0?1+Math.floor(t*6)%2:0,l:hi0?.3*Math.sin(t*9):t%11>9?.6*Math.sin((t%11-9)*1.57):0})}const ax=W-(S.look.p?46:32);{const jy=canDraw();avatar(ctx,S.look,ax,gy-29-(jy&&!still?hop(t,1.5,4):0),blk(t,4.1,1.7)?'blink':jy?'joy':'ok',{b:still||jy?0:brt(t,1.2)})}petDraw(ctx,S.look.p,ax+25,gy-11-(!still&&Math.floor(t*2.4)%2));if(!still)loop=requestAnimationFrame(f)})()}
 const pk2=a=>a[Math.random()*a.length|0];
 /* ═════ 選範圍 ═════ */
@@ -1223,7 +1225,7 @@ function settings(){show('set',`<header class="top"><button class="ib" data-do="
  ${vSet()}
  <h2>家長專區</h2><button class="btn" data-do="parent">題目回報清單${openRep()?`（${openRep()} 題待處理）`:''}</button>
  <h2>備份紀錄</h2><p class="dim">包含錯題本和收藏。換裝置時，複製這段備份碼，到新裝置貼上還原。</p><button class="btn" data-do="copy">複製備份碼</button>
- <h2>還原紀錄</h2><label for="bk" class="dim">貼上備份碼</label><textarea id="bk" rows="3" autocomplete="off" spellcheck="false"></textarea>${ask?`<p>會蓋掉目前這個角色的紀錄，確定嗎？</p><div class="two"><button class="btn" data-do="settings">取消</button><button class="btn go" data-do="restore:yes">確定還原</button></div>`:`<button class="btn" data-do="restore">還原</button>`}<p role="status" class="note">${note}</p><h2>刪除角色</h2>${del?`<p>會刪掉「<span class="nm">${esc(S.name)}</span>」的錯題本和全部收藏，不能復原。</p><div class="two"><button class="btn" data-do="settings">取消</button><button class="btn go" data-do="kill:yes">確定刪除</button></div>`:`<button class="btn" data-do="kill">刪除這個角色</button>`}</main>`);note=''}
+ <h2>還原紀錄</h2><label for="bk" class="dim">貼上備份碼</label><textarea id="bk" rows="3" autocomplete="off" spellcheck="false"></textarea>${ask?`<p>會蓋掉目前這個角色的紀錄，確定嗎？</p><div class="two"><button class="btn" data-do="settings">取消</button><button class="btn go" data-do="restore:yes">確定還原</button></div>`:`<button class="btn" data-do="restore">還原</button>`}<p role="status" class="note">${note}</p><h2>刪除角色</h2>${del?`<p>會刪掉「<span class="nm">${esc(S.name)}</span>」的錯題本和全部收藏，不能復原。</p><div class="two"><button class="btn" data-do="settings">取消</button><button class="btn go" data-do="kill:yes">確定刪除</button></div>`:`<button class="btn" data-do="kill">刪除這個角色</button>`}<p class="dim vno">版本 ${VER}</p></main>`);note=''}
 /* ═════ 按鈕動作 ═════ */
 let pend='';
 function pickColor(k,i){if(screen==='create'){const v=$('#nm').value;mk0[k]=i;create();$('#nm').value=v}else{setLook({[k]:i});closet()}}
