@@ -696,7 +696,7 @@ const EN={ok:3,no:1,due:4,run:8,daily:15,max:3,cost:100},CATS=['h','a','t','b','
 const isR=k=>!!ITEMS[k[0]][+k.slice(1)].r,ALLK=CATS.flatMap(c=>ITEMS[c].slice(1).map((_,i)=>c+(i+1))),NN=ALLK.filter(k=>!isR(k)).length,NRR=ALLK.length-NN,
  lack=()=>ALLK.filter(k=>!isR(k)&&!S.own.includes(k)),lackR=()=>ALLK.filter(k=>isR(k)&&!S.own.includes(k)),nC=()=>S.own.filter(k=>!isR(k)&&k[0]!=='g').length,nG=()=>S.own.filter(k=>k[0]==='g').length,nR=()=>S.own.filter(isR).length;
 /* 同套加成：身上穿著某套的任一件，SETP 的機率直接從同套還沒有的部件抽，其餘照原本平均抽。用名稱對照，改順序也不會錯 */
-const SETP=.5,SETS=[['廚師','廚師帽','廚師服','廚師褲'],['消防','消防帽','消防衣','消防褲'],['海盜','海盜帽','海盜裝','海盜褲'],['水手','水手帽','水手服','水手褲'],['牛仔','牛仔帽','牛仔背心','牛仔皮褲'],['偵探','偵探帽','偵探大衣','偵探褲'],['農夫','草帽','農夫格子衫','補丁工作褲'],['學生','書包','中學制服','制服褲'],['睡衣','睡帽','睡衣','睡褲'],['恐龍','恐龍頭套','恐龍連身衣','恐龍褲'],['騎士','騎士頭盔','騎士盔甲','騎士腿甲'],['武士','武士兜','武士胴甲','武士袴'],['藝妓','藝妓髮髻','藝妓振袖','藝妓長裙襬'],['小丑','小丑帽','小丑菱格衣','小丑褲'],['人魚','人魚珊瑚冠','人魚貝殼衣','人魚尾']].map(([n,...L])=>({n:n+'套裝',k:['a','t','b'].map((c,i)=>c+ITEMS[c].findIndex(z=>z.n===L[i]))})),
+const SETP=1/3,SETS=[['廚師','廚師帽','廚師服','廚師褲'],['消防','消防帽','消防衣','消防褲'],['海盜','海盜帽','海盜裝','海盜褲'],['水手','水手帽','水手服','水手褲'],['牛仔','牛仔帽','牛仔背心','牛仔皮褲'],['偵探','偵探帽','偵探大衣','偵探褲'],['農夫','草帽','農夫格子衫','補丁工作褲'],['學生','書包','中學制服','制服褲'],['睡衣','睡帽','睡衣','睡褲'],['恐龍','恐龍頭套','恐龍連身衣','恐龍褲'],['騎士','騎士頭盔','騎士盔甲','騎士腿甲'],['武士','武士兜','武士胴甲','武士袴'],['藝妓','藝妓髮髻','藝妓振袖','藝妓長裙襬'],['小丑','小丑帽','小丑菱格衣','小丑褲'],['人魚','人魚珊瑚冠','人魚貝殼衣','人魚尾']].map(([n,...L])=>({n:n+'套裝',k:['a','t','b'].map((c,i)=>c+ITEMS[c].findIndex(z=>z.n===L[i]))})),
  setN=s=>s.k.filter(k=>S.own.includes(k)).length,setOn=()=>SETS.filter(s=>s.k.some(k=>S.look[k[0]]===+k.slice(1))&&setN(s)<3),
  drawK=L=>{const M=setOn().flatMap(s=>s.k).filter(k=>L.includes(k));return pk2(M.length&&Math.random()<SETP?M:L)},
  setTip=r=>[0,1].map(v=>{const L=v<r?[]:setOn().filter(s=>+isR(s.k[0])===v);return L.length?`<p class="stp">穿著${L.map(s=>`「${s.n}」${setN(s)}/3`).join('、')}，${v?'抽到稀有時，':''}更容易抽到同一套！</p>`:''}).join(''),
@@ -1511,7 +1511,7 @@ async function derive(code){const P=window.PAYLOAD,m=await crypto.subtle.importK
 let code='',busy=false;
 function lockScreen(msg){show('lock',`${lockFor?'<header class="top"><button class="ib" data-do="home" aria-label="回首頁">←</button><h1>家長專區</h1></header>':''}<main class="card lock"><div class="lk">${icon('lock',66)}</div><h1>請輸入通關碼</h1><p class="dim" role="status">${msg||(lockFor?'家長專用，請再輸入一次。':'這台裝置只要輸入一次。')}</p><div class="dots" aria-label="已輸入 ${code.length} 位">${[0,1,2,3,4,5].map(i=>`<i class="${i<code.length?'on':''}"></i>`).join('')}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'','0','←'].map(k=>k===''?'<span></span>':`<button class="btn" data-do="key:${k}"${k==='←'?' aria-label="刪除一位"':''}>${k}</button>`).join('')}</div></main>`)}
 /* 版本號：日期加當天第幾版，每次上線都要改，sw.js 的快取名稱也要一起換 */
-const VER='2027.1.2-1';
+const VER='2027.1.2-2';
 /* ═════ 首頁 ═════ */
 let sess=null,setup=null;
 function home(){lockFor='';code='';if(allIn()&&!S.fin)return fin();setSea();const vb=vBonus(),g=S.grade,due=dueKeys(g).length,wn=wrongKeys(g).length,gr=Object.keys(S.grad).filter(k=>BANK[k]&&BANK[k].g===g).length;
